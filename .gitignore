@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+.validate_logs/
+.pytest_cache/
+.ipynb_checkpoints/
+eval_results/cache/
+eval/cache/

@@ -1,0 +1,7 @@
+# Force LF everywhere: the service is built and run in a Linux container.
+* text=auto eol=lf
+*.sh text eol=lf
+Dockerfile text eol=lf
+*.sqlite3 binary
+*.bin binary
+*.png binary

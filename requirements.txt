@@ -1,0 +1,5 @@
+fastapi==0.168.0
+uvicorn==0.56.0
+pydantic==2.14.4
+openai==3.67.0
+rank-bm25==0.2.2

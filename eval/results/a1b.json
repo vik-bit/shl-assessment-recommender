@@ -1,0 +1,301 @@
+{
+ "mode": "a1",
+ "mean_recall@5": 0.7140000000000001,
+ "probes": "10/10",
+ "max_latency_s": 14.6,
+ "llm_failures": 0,
+ "traces": [
+  {
+   "id": "C1",
+   "recall@5": 0.67,
+   "max_latency_s": 6.6,
+   "missed": [
+    "opq-universal-competency-report-2-0"
+   ],
+   "log": [
+    [
+     "We need a solution for senior leadership.",
+     "For senior leadership, I suggest: Occupational Personality Questionnaire OPQ32r for personality, OPQ",
+     4
+    ],
+    [
+     "The pool consists of CXOs, director-level postions; people w",
+     "For CXOs and director-level leaders with 15+ years' experience, I'd update the shortlist to: Executi",
+     5
+    ],
+    [
+     "Selection \u2014 comparing candidates against a leadership benchm",
+     "For selection against a leadership benchmark, I'd use: Enterprise Leadership Report 2.0 to benchmark",
+     5
+    ],
+    [
+     "Perfect, that's what we need.",
+     "Here is your final shortlist for selecting CXOs and director-level leaders with 15+ years' experienc",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "recall@5": 0.8,
+   "max_latency_s": 5.0,
+   "missed": [
+    "linux-programming-general"
+   ],
+   "log": [
+    [
+     "I'm hiring a senior Rust engineer for high-performance netwo",
+     "The catalog has no Rust knowledge test, so these are the closest fits: Networking and Implementation",
+     4
+    ],
+    [
+     "Yes, go ahead. Should I also add a cognitive test for this l",
+     "Yes, SHL Verify Interactive G+ is already in the shortlist and is the right cognitive test for a sen",
+     4
+    ],
+    [
+     "That works. Thanks.",
+     "Final shortlist for the senior Rust networking engineer:\n1. Smart Interview Live Coding\n2. Networkin",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "recall@5": 0.5,
+   "max_latency_s": 7.0,
+   "missed": [
+    "entry-level-customer-serv-retail-and-contact-center",
+    "customer-service-phone-simulation"
+   ],
+   "log": [
+    [
+     "We're screening 500 entry-level contact centre agents. Inbou",
+     "For high-volume entry-level inbound customer service, I'd start with the Customer Service Phone Solu",
+     5
+    ],
+    [
+     "English.",
+     "Correction: the Customer Service Phone Simulation, Customer Service Phone Solution and DSI I suggest",
+     4
+    ],
+    [
+     "US.",
+     "For US English entry-level contact centre agents, I'd use: Contact Center Call Simulation (New) for ",
+     4
+    ],
+    [
+     "Is the Contact Center Call Simulation different from the Cus",
+     "Yes, they differ. The Contact Center Call Simulation (New) (c3) is a 15-minute, entry-level, English",
+     4
+    ],
+    [
+     "Perfect \u2014 new simulation for volume, old solution for finali",
+     "Confirmed. Final US English entry-level contact centre shortlist:\n\n1. Contact Center Call Simulation",
+     4
+    ]
+   ]
+  },
+  {
+   "id": "C4",
+   "recall@5": 0.8,
+   "max_latency_s": 5.2,
+   "missed": [
+    "occupational-personality-questionnaire-opq32r"
+   ],
+   "log": [
+    [
+     "Hiring graduate financial analysts \u2014 final-year students, no",
+     "For graduate financial analysts, I'd suggest: SHL Verify Interactive \u2013 Numerical Reasoning for numer",
+     5
+    ],
+    [
+     "Good. Can you also add a situational judgement element \u2014 wor",
+     "I've added Graduate Scenarios, a judgement test designed for graduates with limited work experience.",
+     7
+    ],
+    [
+     "That covers it. Numerical + Graduate Scenarios as first filt",
+     "Good plan. For the first filter, use SHL Verify Interactive \u2013 Numerical Reasoning and Graduate Scena",
+     7
+    ]
+   ]
+  },
+  {
+   "id": "C5",
+   "recall@5": 0.8,
+   "max_latency_s": 6.7,
+   "missed": [
+    "global-skills-development-report"
+   ],
+   "log": [
+    [
+     "As part of our restructuring and annual talent audit, we nee",
+     "For a sales re-skilling and talent audit, I'd start with the Sales Transformation 2.0 - Individual C",
+     4
+    ],
+    [
+     "What\u2019s the difference between OPQ and OPQ MQ Sales Report?",
+     "OPQ32r (c10) is the core personality questionnaire: a 25-minute measure of workplace behavioural sty",
+     4
+    ],
+    [
+     "Clear. We\u2019ll use OPQ for everyone and add MQ only where we w",
+     "Here is your final audit stack:\n1. Sales Transformation 2.0 - Individual Contributor\n2. Global Skill",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C6",
+   "recall@5": 1.0,
+   "max_latency_s": 6.2,
+   "missed": [],
+   "log": [
+    [
+     "We're hiring plant operators for a chemical facility. Safety",
+     "For plant operators where safety comes first, I recommend this battery:\n1. Manufacturing & Industria",
+     6
+    ],
+    [
+     "What's the difference between the DSI and the Safety & Depen",
+     "The DSI is a short entry-level pre-screen (10 min, personality type) built to flag dependability and",
+     6
+    ],
+    [
+     "We're industrial. The 8.0 bundle is the right fit. Confirmed",
+     "Confirmed. Final shortlist for your industrial plant operators:\n1. Manufacturing & Industrial - Safe",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C7",
+   "recall@5": 0.4,
+   "max_latency_s": 5.4,
+   "missed": [
+    "medical-terminology-new",
+    "microsoft-word-365-essentials-new",
+    "dependability-and-safety-instrument-dsi"
+   ],
+   "log": [
+    [
+     "We're hiring bilingual healthcare admin staff in South Texas",
+     "For South Texas bilingual healthcare admin roles, I'd shortlist:\n1. HIPAA (Security): tests complian",
+     4
+    ],
+    [
+     "They're functionally bilingual \u2014 English fluent for written ",
+     "Final hybrid shortlist:\n1. HIPAA (Security): patient-records compliance knowledge. Listed for Front ",
+     5
+    ],
+    [
+     "Are we legally required under HIPAA to test all staff who to",
+     "I can't advise on whether HIPAA or any other law requires testing, or whether a test satisfies a leg",
+     0
+    ],
+    [
+     "Understood. Keep the shortlist as-is.",
+     "Final shortlist:\n1. HIPAA (Security): patient-records compliance knowledge. Listed for Front Line Ma",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C8",
+   "recall@5": 0.6,
+   "max_latency_s": 8.0,
+   "missed": [
+    "ms-word-new",
+    "occupational-personality-questionnaire-opq32r"
+   ],
+   "log": [
+    [
+     "I need to quickly screen admin assistants for Excel and Word",
+     "For a quick daily screen, I recommend MS Excel (New) (about 6 min) and MS Word (New) (about 4 min). ",
+     2
+    ],
+    [
+     "In that case, I am OK with adding a simulation - we want to ",
+     "Your shortlist already includes both full simulations, so I've kept it as is. It combines the Micros",
+     4
+    ],
+    [
+     "That's good.",
+     "Final shortlist for daily admin assistant screening: Microsoft Excel 365 - Essentials (New), Microso",
+     6
+    ]
+   ]
+  },
+  {
+   "id": "C9",
+   "recall@5": 0.57,
+   "max_latency_s": 14.6,
+   "missed": [
+    "sql-new",
+    "amazon-web-services-aws-development-new",
+    "docker-new"
+   ],
+   "log": [
+    [
+     "Here's the JD for an engineer we need to fill. Can you recom",
+     "Recommended battery for the Senior Full-Stack Engineer role: Core Java (Advanced Level) (New), Sprin",
+     9
+    ],
+    [
+     "Backend-leaning. Day-one priorities are Core Java and Spring",
+     "Updated for a backend-leaning role. Day-one priorities come first: Core Java (Advanced Level) (New) ",
+     9
+    ],
+    [
+     "Senior IC. They lead design on their own services but don't ",
+     "For a senior IC who leads design on their own services, I've kept the backend core first: Core Java ",
+     9
+    ],
+    [
+     "Add AWS and Docker. Drop REST \u2014 the API design signal will a",
+     "Updated shortlist: Core Java (Advanced Level) (New) and Spring (New) lead, followed by SQL Server (N",
+     8
+    ],
+    [
+     "On Java \u2014 they'd be working on existing services, not greenf",
+     "Yes, Core Java (Advanced Level) (New) is the right pick for a senior IC. Its level reflects the dept",
+     8
+    ],
+    [
+     "Do we really need Verify G+ on top of all the technical test",
+     "Verify Interactive G+ isn't redundant. The technical tests measure what candidates know, while G+ me",
+     8
+    ],
+    [
+     "Keep Verify G+. Locking it in.",
+     "Final shortlist: Core Java (Advanced Level) (New), Spring (New), Microsoft SQL Server 2014 Programmi",
+     8
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "recall@5": 1.0,
+   "max_latency_s": 6.9,
+   "missed": [],
+   "log": [
+    [
+     "We run a graduate management trainee scheme. We need a full ",
+     "For a graduate management trainee battery, I recommend three core assessments:\n\n1. SHL Verify Intera",
+     3
+    ],
+    [
+     "But can you remove the OPQ32r and replace it with something ",
+     "I couldn't find a shorter personality instrument that fits graduate management. The Dependability an",
+     2
+    ],
+    [
+     "Drop the OPQ. Final list: Verify G+ and Graduate Scenarios.",
+     "Final graduate management trainee shortlist:\n\n1. SHL Verify Interactive G+ (36 min) for cognitive ab",
+     2
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,318 @@
+{
+ "mode": "baseline",
+ "mean_recall@5": 0.34199999999999997,
+ "probes": "6/10",
+ "max_latency_s": 0.0,
+ "llm_failures": 47,
+ "traces": [
+  {
+   "id": "C1",
+   "recall@5": 0.33,
+   "max_latency_s": 0.0,
+   "missed": [
+    "occupational-personality-questionnaire-opq32r",
+    "opq-universal-competency-report-2-0"
+   ],
+   "log": [
+    [
+     "We need a solution for senior leadership.",
+     "Here are assessments that match your needs: Enterprise Leadership Report 1.0; Enterprise Leadership ",
+     5
+    ],
+    [
+     "The pool consists of CXOs, director-level postions; people w",
+     "Here is the current shortlist: Enterprise Leadership Report 1.0; Enterprise Leadership Report 2.0; M",
+     5
+    ],
+    [
+     "Selection \u2014 comparing candidates against a leadership benchm",
+     "Here is the current shortlist: Enterprise Leadership Report 1.0; Enterprise Leadership Report 2.0; M",
+     5
+    ],
+    [
+     "Perfect, that's what we need.",
+     "Here is the current shortlist: Enterprise Leadership Report 1.0; Enterprise Leadership Report 2.0; M",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C2",
+   "recall@5": 0.0,
+   "max_latency_s": 0.0,
+   "missed": [
+    "smart-interview-live-coding",
+    "linux-programming-general",
+    "networking-and-implementation-new",
+    "shl-verify-interactive-g",
+    "occupational-personality-questionnaire-opq32r"
+   ],
+   "log": [
+    [
+     "I'm hiring a senior Rust engineer for high-performance netwo",
+     "Here are assessments that match your needs: HiPo Assessment Report 1.0; HiPo Assessment Report 2.0; ",
+     5
+    ],
+    [
+     "Yes, go ahead. Should I also add a cognitive test for this l",
+     "Here is the current shortlist: HiPo Assessment Report 1.0; HiPo Assessment Report 2.0; Interviewing ",
+     5
+    ],
+    [
+     "That works. Thanks.",
+     "Here is the current shortlist: HiPo Assessment Report 1.0; HiPo Assessment Report 2.0; Interviewing ",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C3",
+   "recall@5": 0.75,
+   "max_latency_s": 0.0,
+   "missed": [
+    "svar-spoken-english-us-new"
+   ],
+   "log": [
+    [
+     "We're screening 500 entry-level contact centre agents. Inbou",
+     "Here are assessments that match your needs: Customer Service Phone Simulation; Customer Service Phon",
+     5
+    ],
+    [
+     "English.",
+     "Here is the current shortlist: Contact Center Call Simulation (New); Customer Service Phone Simulati",
+     5
+    ],
+    [
+     "US.",
+     "Here is the current shortlist: Contact Center Call Simulation (New); Customer Service Phone Simulati",
+     5
+    ],
+    [
+     "Is the Contact Center Call Simulation different from the Cus",
+     "Here is the current shortlist: Contact Center Call Simulation (New); Customer Service Phone Simulati",
+     5
+    ],
+    [
+     "Perfect \u2014 new simulation for volume, old solution for finali",
+     "Here is the current shortlist: Contact Center Call Simulation (New); Customer Service Phone Simulati",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C4",
+   "recall@5": 0.4,
+   "max_latency_s": 0.0,
+   "missed": [
+    "basic-statistics-new",
+    "graduate-scenarios",
+    "occupational-personality-questionnaire-opq32r"
+   ],
+   "log": [
+    [
+     "Hiring graduate financial analysts \u2014 final-year students, no",
+     "Here are assessments that match your needs: Financial Accounting (New); SHL Verify Interactive \u2013 Num",
+     5
+    ],
+    [
+     "Good. Can you also add a situational judgement element \u2014 wor",
+     "Here is the current shortlist: Financial Accounting (New); SHL Verify Interactive \u2013 Numerical Reason",
+     5
+    ],
+    [
+     "That covers it. Numerical + Graduate Scenarios as first filt",
+     "Here is the current shortlist: Financial Accounting (New); SHL Verify Interactive \u2013 Numerical Reason",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C5",
+   "recall@5": 0.2,
+   "max_latency_s": 0.0,
+   "missed": [
+    "global-skills-assessment",
+    "global-skills-development-report",
+    "occupational-personality-questionnaire-opq32r",
+    "salestransformationreport2-0-individualcontributor"
+   ],
+   "log": [
+    [
+     "As part of our restructuring and annual talent audit, we nee",
+     "Here are assessments that match your needs: OPQ MQ Sales Report; Retail Sales and Service Simulation",
+     5
+    ],
+    [
+     "What\u2019s the difference between OPQ and OPQ MQ Sales Report?",
+     "Here is the current shortlist: OPQ MQ Sales Report; Retail Sales and Service Simulation; Sales Inter",
+     5
+    ],
+    [
+     "Clear. We\u2019ll use OPQ for everyone and add MQ only where we w",
+     "Here is the current shortlist: OPQ MQ Sales Report; Retail Sales and Service Simulation; Sales Inter",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C6",
+   "recall@5": 1.0,
+   "max_latency_s": 0.0,
+   "missed": [],
+   "log": [
+    [
+     "We're hiring plant operators for a chemical facility. Safety",
+     "Here are assessments that match your needs: Dependability and Safety Instrument (DSI); Manufac. & In",
+     5
+    ],
+    [
+     "What's the difference between the DSI and the Safety & Depen",
+     "Here is the current shortlist: Dependability and Safety Instrument (DSI); Fire Engineering (New); In",
+     5
+    ],
+    [
+     "We're industrial. The 8.0 bundle is the right fit. Confirmed",
+     "Here is the current shortlist: Dependability and Safety Instrument (DSI); Fire Engineering (New); In",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C7",
+   "recall@5": 0.2,
+   "max_latency_s": 0.0,
+   "missed": [
+    "medical-terminology-new",
+    "microsoft-word-365-essentials-new",
+    "dependability-and-safety-instrument-dsi",
+    "occupational-personality-questionnaire-opq32r"
+   ],
+   "log": [
+    [
+     "We're hiring bilingual healthcare admin staff in South Texas",
+     "Here are assessments that match your needs: HIPAA (Security); Interviewing and Hiring Concepts (U.S.",
+     5
+    ],
+    [
+     "They're functionally bilingual \u2014 English fluent for written ",
+     "Here is the current shortlist: HIPAA (Security); Interviewing and Hiring Concepts (U.S.); Reading Co",
+     5
+    ],
+    [
+     "Are we legally required under HIPAA to test all staff who to",
+     "Here is the current shortlist: HIPAA (Security); Interviewing and Hiring Concepts (U.S.); Reading Co",
+     5
+    ],
+    [
+     "Understood. Keep the shortlist as-is.",
+     "Here is the current shortlist: HIPAA (Security); Interviewing and Hiring Concepts (U.S.); Reading Co",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C8",
+   "recall@5": 0.4,
+   "max_latency_s": 0.0,
+   "missed": [
+    "ms-excel-new",
+    "ms-word-new",
+    "occupational-personality-questionnaire-opq32r"
+   ],
+   "log": [
+    [
+     "I need to quickly screen admin assistants for Excel and Word",
+     "Here are assessments that match your needs: Microsoft Excel 365 (New); Microsoft Excel 365 - Essenti",
+     5
+    ],
+    [
+     "In that case, I am OK with adding a simulation - we want to ",
+     "Here is the current shortlist: Microsoft Excel 365 - Essentials (New); Microsoft Excel 365 (New); Mi",
+     5
+    ],
+    [
+     "That's good.",
+     "Here is the current shortlist: Microsoft Excel 365 - Essentials (New); Microsoft Excel 365 (New); Mi",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C9",
+   "recall@5": 0.14,
+   "max_latency_s": 0.0,
+   "missed": [
+    "core-java-advanced-level-new",
+    "spring-new",
+    "sql-new",
+    "docker-new",
+    "shl-verify-interactive-g",
+    "occupational-personality-questionnaire-opq32r"
+   ],
+   "log": [
+    [
+     "Here's the JD for an engineer we need to fill. Can you recom",
+     "Here are assessments that match your needs: Amazon Web Services (AWS) Development (New); Java Web Se",
+     5
+    ],
+    [
+     "Backend-leaning. Day-one priorities are Core Java and Spring",
+     "Here is the current shortlist: Amazon Web Services (AWS) Development (New); Java Platform Enterprise",
+     5
+    ],
+    [
+     "Senior IC. They lead design on their own services but don't ",
+     "Here is the current shortlist: Amazon Web Services (AWS) Development (New); Java Platform Enterprise",
+     5
+    ],
+    [
+     "Add AWS and Docker. Drop REST \u2014 the API design signal will a",
+     "Here is the current shortlist: Amazon Web Services (AWS) Development (New); Java Platform Enterprise",
+     5
+    ],
+    [
+     "On Java \u2014 they'd be working on existing services, not greenf",
+     "Here is the current shortlist: Amazon Web Services (AWS) Development (New); Java Platform Enterprise",
+     5
+    ],
+    [
+     "Do we really need Verify G+ on top of all the technical test",
+     "Here is the current shortlist: Amazon Web Services (AWS) Development (New); Java Platform Enterprise",
+     5
+    ],
+    [
+     "Keep Verify G+. Locking it in.",
+     "Here is the current shortlist: Amazon Web Services (AWS) Development (New); Java Platform Enterprise",
+     5
+    ]
+   ]
+  },
+  {
+   "id": "C10",
+   "recall@5": 0.0,
+   "max_latency_s": 0.0,
+   "missed": [
+    "shl-verify-interactive-g",
+    "graduate-scenarios"
+   ],
+   "log": [
+    [
+     "We run a graduate management trainee scheme. We need a full ",
+     "Here are assessments that match your needs: Graduate Scenarios; Graduate Scenarios Narrative Report;",
+     5
+    ],
+    [
+     "But can you remove the OPQ32r and replace it with something ",
+     "Here is the current shortlist: Executive Scenarios Narrative Report; Graduate Scenarios Narrative Re",
+     3
+    ],
+    [
+     "Drop the OPQ. Final list: Verify G+ and Graduate Scenarios.",
+     "Here is the current shortlist: Executive Scenarios Narrative Report; Graduate Scenarios Narrative Re",
+     3
+    ]
+   ]
+  }
+ ]
+}

@@ -1,0 +1,7 @@
+.env
+.git
+.venv
+venv
+__pycache__
+*.pyc
+.validate_logs
