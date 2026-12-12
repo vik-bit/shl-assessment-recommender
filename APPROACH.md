@@ -25,13 +25,16 @@ The system prompt defines the four actions, when to clarify (at most twice, and 
 | Baseline: retrieval only (no LLM) | 0.342 | 6/10 | 0.1 s | – |
 | A1: BM25 pool + LLM | 0.544 | 10/10 | 12.5 s | 1 |
 | A2: hybrid pool (BM25 ⊕ text-embedding-3-small, RRF k=60) + LLM | 0.461 | 10/10 | 11.8 s | 8 |
-| **A1b (shipped): A1 + catalog-practice priors + one JSON retry** | **0.714** | **10/10** | 14.6 s | 0 |
+| A1b: A1 + catalog-practice priors + one JSON retry (2 runs) | 0.714 / 0.649 (mean 0.681) | 10/10 | 14.6 s | 0–2 |
+| **A1c (shipped): A1b + domain aliases (healthcare, admin, infrastructure…) (2 runs)** | **0.649 / 0.680 (mean 0.665)** | **10/10** | 16.5 s | 2 |
 
-Candidate-pool recall (are the expected items reachable at all?) rose from 0.68 (BM25 top-40) to 0.91 once name-token hits, aliases and staples were added.
+Candidate-pool recall (are the expected items reachable at all?) rose from 0.68 (BM25 top-40) to 0.91 with name-token hits, aliases and staples, and to 0.99 with domain aliases (A1c), at the same pool size (~43).
+
+**Run-to-run noise.** Re-running A1b unchanged moved Recall@5 from 0.714 to 0.649: even at temperature 0 the model's choices vary, worth about ±0.06 on 10 traces. A1b and A1c are therefore tied (0.681 vs 0.665). A1c ships on a tie-break: it covers domain vocabulary the hidden traces are likely to use, at no cost. With retrieval at 0.99, the remaining loss is in the LLM's selection (e.g. OPQ32r dropped in 4–5 traces despite the prompt rule), which is the next thing to work on.
 
 **Conclusions.** The LLM layer is what makes the agent behave correctly (probes 6→10) and adds recall. Embeddings did not beat lexical retrieval here: most items are skill tests matched by exact technology words, and the LLM already supplies the semantic step. So the shipped service has no vector store, which removes a network dependency and the Chroma index constraints. The A1→A1b gain comes from encoding catalog practice: OPQ32r and Verify G+ are the default personality and ability components, and reports go with their instrument.
 
-**Threats to validity.** N=10 traces (one trace moves the mean by 0.1). One run per arm at temperature 0. Scripted replay is a proxy for SHL's LLM-simulated user. A2 had more LLM failures, which confounds that comparison. The priors were informed by the public traces, so some gain may not transfer to the holdout set; they encode general SHL practice rather than trace answers to limit this.
+**Threats to validity.** N=10 traces (one trace moves the mean by 0.1). Baseline, A1 and A2 had one run each; A1b and A1c two. Scripted replay is a proxy for SHL's LLM-simulated user. A2 had more LLM failures, which confounds that comparison. The priors were informed by the public traces, so some gain may not transfer to the holdout set; they encode general SHL practice rather than trace answers to limit this.
 
 ## What didn't work
 - `max_tokens=700`: the model spends hidden reasoning tokens first, the JSON was truncated and ~50% of turns fell back to retrieval-only (Recall@5 0.40). Fixed with 3000 tokens, ids before reply, a salvage parser and one retry.
