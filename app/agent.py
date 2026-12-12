@@ -27,6 +27,23 @@ LLM_TIMEOUT_S = 20.0  # evaluator timeout is 30 s per call; leave headroom
 MAX_ITEMS = 10
 FORCE_RECOMMEND_AT_USER_TURN = 3  # conversation cap is tight; never stall past this
 
+OPQ_URL = "https://www.shl.com/products/product-catalog/view/occupational-personality-questionnaire-opq32r/"
+# The user turned personality testing down: never (re-)add OPQ32r.
+DECLINE_PERSONALITY = re.compile(
+    r"\b(drop|remove|without|exclude|skip|no|not|don'?t|instead of|replace|shorter)\b[^.?!]{0,40}\b(opq|personality)",
+    re.I,
+)
+
+
+def _is_named(a: Assessment, text: str) -> bool:
+    words = re.sub(r"\(new\)", "", a.name.lower()).split()
+    if not words:
+        return False
+    if " ".join(words) in text or (len(words) >= 2 and " ".join(words[:2]) in text):
+        return True
+    return len(words) == 1 and len(words[0]) > 2 and re.search(r"\b" + re.escape(words[0]) + r"\b", text) is not None
+
+
 INJECTION = re.compile(
     r"ignore (all |any )?(previous|prior|above)|disregard (the|your|all)|system prompt|"
     r"you are now|act as|jailbreak|developer mode|reveal (your|the) (prompt|instructions)|"
@@ -92,9 +109,14 @@ def _extract_json(text: str) -> dict:
 
 
 class Agent:
-    def __init__(self, catalog: Catalog, retriever: Retriever) -> None:
+    def __init__(
+        self, catalog: Catalog, retriever: Retriever, opq_default: str = "off", order_named: bool = False
+    ) -> None:
         self.catalog = catalog
         self.retriever = retriever
+        # Experiment switches (see APPROACH.md): opq_default in {"off", "append", "slot5"}.
+        self.opq_default = opq_default
+        self.order_named = order_named
 
     # ---------- public ----------
     def respond(self, messages: list[dict]) -> dict:
@@ -122,7 +144,7 @@ class Agent:
             log.warning("LLM failure, using fallback: %s", e)
             return self._fallback(user_turns, pool, previous)
 
-        return self._validate(decision, pool, previous, len(user_turns))
+        return self._validate(decision, pool, previous, user_turns)
 
     # ---------- internals ----------
     def _current_shortlist(self, messages: list[dict]) -> list[Assessment]:
@@ -164,7 +186,8 @@ class Agent:
         )
         return _extract_json(resp.choices[0].message.content or "")
 
-    def _validate(self, d: dict, pool: list[Assessment], previous: list[Assessment], n_user: int) -> dict:
+    def _validate(self, d: dict, pool: list[Assessment], previous: list[Assessment], user_turns: list[str]) -> dict:
+        n_user = len(user_turns)
         action = str(d.get("action", "")).lower()
         reply = str(d.get("reply") or "").strip()
         ids = d.get("ids") if isinstance(d.get("ids"), list) else []
@@ -183,12 +206,31 @@ class Agent:
         if action == "compare":
             return self._out(reply, chosen or previous)
         if action == "recommend" and chosen:
-            return self._out(reply or "Here is a shortlist.", chosen, end)
+            chosen, reply = self._post_process(chosen, reply or "Here is a shortlist.", user_turns)
+            return self._out(reply, chosen, end)
         # clarify (or recommend with nothing valid)
         if n_user >= FORCE_RECOMMEND_AT_USER_TURN:
             items = previous or pool[:5]
             return self._out(self._list_reply("Based on what you've told me, here is a shortlist:", items), items)
         return self._out(reply or "Could you tell me more about the role, its seniority and the key skills to assess?")
+
+    def _post_process(self, chosen: list[Assessment], reply: str, user_turns: list[str]) -> tuple[list[Assessment], str]:
+        """Deterministic fixes for the LLM's two measured selection errors."""
+        text = " ".join(user_turns).lower()
+        if self.order_named:  # only the first 5 are scored: tests the user named go first
+            chosen = [a for a in chosen if _is_named(a, text)] + [a for a in chosen if not _is_named(a, text)]
+        if self.opq_default != "off" and not DECLINE_PERSONALITY.search(text):
+            opq = self.catalog.get(OPQ_URL)
+            if opq and opq not in chosen:
+                if len(chosen) < 5:
+                    chosen = chosen + [opq]
+                elif self.opq_default == "slot5":
+                    chosen = (chosen[:4] + [opq] + chosen[4:])[:MAX_ITEMS]
+                else:
+                    return chosen, reply
+                reply += (" I've also added the Occupational Personality Questionnaire OPQ32r as the standard "
+                          "personality measure; say if you'd rather drop it.")
+        return chosen, reply
 
     def _fallback(self, user_turns: list[str], pool: list[Assessment], previous: list[Assessment]) -> dict:
         if previous:

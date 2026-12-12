@@ -29,7 +29,9 @@ def build_agent(mode: str) -> Agent:
         from app.hybrid import HybridRetriever
 
         return Agent(CATALOG, HybridRetriever(CATALOG))
-    agent = Agent(CATALOG, Retriever(CATALOG))
+    opts = {"e1a": dict(opq_default="append"), "e1b": dict(opq_default="slot5"), "e2": dict(order_named=True),
+            "e12": dict(opq_default="append", order_named=True), "e12b": dict(opq_default="slot5", order_named=True)}
+    agent = Agent(CATALOG, Retriever(CATALOG), **opts.get(mode.split("_")[0], {}))
     if mode == "baseline":  # retrieval only: force the no-LLM path
         def no_llm(*a, **k):
             raise RuntimeError("baseline: LLM disabled")
@@ -119,6 +121,9 @@ def main():
             print(f"      U: {u!r}\n      A[{n}]: {rep!r}")
     mean = sum(r["recall@5"] for r in results) / len(results)
     print(f"\nMEAN Recall@5 = {mean:.3f}")
+    half = lambda ids: sum(r["recall@5"] for r in results if r["id"] in ids) / len(ids)
+    split = (half({"C1", "C2", "C3", "C4", "C5"}), half({"C6", "C7", "C8", "C9", "C10"}))
+    print(f"SPLIT tune(C1-5)={split[0]:.3f} heldout(C6-10)={split[1]:.3f}")
     passed = 0
     for name, out, check in probe_out:
         ok = bool(check(out)) and all(CATALOG.is_valid_url(r["url"]) for r in out["recommendations"])
@@ -129,7 +134,7 @@ def main():
     print(f"MODE={MODE} recall@5={mean:.3f} probes={passed}/{len(probe_out)} max_latency={lat}s llm_failures={FAILS['n']}")
     Path("eval/results").mkdir(exist_ok=True)
     Path(f"eval/results/{MODE}.json").write_text(json.dumps(
-        {"mode": MODE, "mean_recall@5": mean, "probes": f"{passed}/{len(probe_out)}",
+        {"mode": MODE, "mean_recall@5": mean, "split_tune_heldout": split, "probes": f"{passed}/{len(probe_out)}",
          "max_latency_s": lat, "llm_failures": FAILS["n"], "traces": results}, indent=1))
 
 

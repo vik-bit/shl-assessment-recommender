@@ -15,7 +15,7 @@ A stateless FastAPI service (`app/main.py`). Each `/chat` turn runs a fixed pipe
 `app/catalog.py` cleans the catalog in memory; the raw file is untouched, as the contract requires. Profiling found 68 descriptions with embedded newlines; durations mixing minutes, blanks (61), "-", "Untimed" and "Variable", parsed to (minutes, kind); and 57 *report* items, flagged because traces expect reports beside their instrument. Test-type letters come from `keys` via the contract table (where traces disagree, the contract wins). The PDF-linked copy has a corrupted name and raw control characters; we use the repo copy the contract names.
 
 ## Prompt design
-The system prompt defines the four actions, when to clarify (at most twice, and "no preference" means recommend), refinement semantics (update, don't restart; return the full kept list), grounding (compare only from card fields; say plainly when the catalog lacks something, e.g. Rust), and refusal scope (general HR, legal or regulatory questions, other vendors, instruction changes). The output key order is `action, ids, …, reply`, so a truncated response still carries the decision.
+The system prompt defines the four actions, when to clarify (at most twice; "no preference" means recommend), refinement (update, return the full kept list), grounding (compare only from card fields; say when the catalog lacks something), and refusal scope (HR advice, legal questions, other vendors, instruction changes). The output key order is `action, ids, …, reply`, so a truncated response still carries the decision.
 
 ## Evaluation
 `eval/run_eval.py` replays each public trace's user turns, feeding our replies back. It scores **Recall@5** of the final shortlist and runs **10 behaviour probes**: vague first turn; off-topic, legal and injection refusals; refinement; a correction; "no preference"; a non-existent product (hallucination); grounded comparison. Every response is checked for catalog-only URLs. `tests/` holds 26 offline tests (cleaning, malformed requests → 422, LLM down → valid schema, long histories).
@@ -30,11 +30,13 @@ The system prompt defines the four actions, when to clarify (at most twice, and 
 
 Candidate-pool recall (are the expected items reachable at all?) rose from 0.68 (BM25 top-40) to 0.91 with name-token hits, aliases and staples, and to 0.99 with domain aliases (A1c), at the same pool size (~43).
 
-**Run-to-run noise.** Re-running A1b unchanged moved Recall@5 from 0.714 to 0.649: even at temperature 0 the model's choices vary, worth about ±0.06 on 10 traces. A1b and A1c are therefore tied (0.681 vs 0.665). A1c ships on a tie-break: it covers domain vocabulary the hidden traces are likely to use, at no cost. With retrieval at 0.99, the remaining loss is in the LLM's selection (e.g. OPQ32r dropped in 4–5 traces despite the prompt rule), which is the next thing to work on.
+**Run-to-run noise.** Re-running A1b unchanged moved Recall@5 from 0.714 to 0.649: even at temperature 0 the model's choices vary, worth about ±0.06 on 10 traces. A1b and A1c are therefore tied (0.681 vs 0.665). A1c ships on a tie-break: broader domain coverage at no cost. With retrieval at 0.99, the remaining loss is in the LLM's selection.
 
-**Conclusions.** The LLM layer is what makes the agent behave correctly (probes 6→10) and adds recall. Embeddings did not beat lexical retrieval here: most items are skill tests matched by exact technology words, and the LLM already supplies the semantic step. So the service has no vector store. The A1→A1b gain comes from encoding catalog practice: OPQ32r and Verify G+ as default components, reports beside their instrument.
+**Selection fixes (2 runs each, tune C1–5 / held-out C6–10).** Control 0.665 (0.649/0.680); OPQ32r appended when room 0.661; OPQ32r forced into slot 5 0.668; user-named tests first 0.691 (0.694/0.688); both 0.701 (0.729/0.674). None beats the noise, and the combined gain sits entirely on the tuning half (held-out below control), the overfitting signature. Not shipped; the switches stay in code, off. `azure_ai/Microsoft-Decision-1` returned 404, so no model comparison was possible. Remaining issue: 1–4 empty LLM responses per run despite one retry.
 
-**Threats to validity.** N=10 traces (one trace moves the mean by 0.1). Baseline, A1 and A2 had one run each; A1b and A1c two. Scripted replay is a proxy for SHL's LLM-simulated user. A2 had more LLM failures, which confounds that comparison. The priors were informed by the public traces, so some gain may not transfer to the holdout set; they encode general SHL practice rather than trace answers to limit this.
+**Conclusions.** The LLM layer makes the agent behave correctly (probes 6→10) and adds recall. Embeddings lost: most items are skill tests matched by exact technology words, and the LLM supplies the semantics. So the service has no vector store. The A1→A1b gain comes from encoding catalog practice: OPQ32r and Verify G+ as default components, reports beside their instrument.
+
+**Threats to validity.** N=10 traces (one trace moves the mean by 0.1). Baseline, A1 and A2 had one run each; A1b and A1c two. Scripted replay proxies SHL's simulated user. The priors were informed by the public traces, so some gain may not transfer to the holdout set; they encode general SHL practice rather than trace answers to limit this.
 
 ## What didn't work
 - `max_tokens=700`: the model spends hidden reasoning tokens first, the JSON was truncated and ~50% of turns fell back to retrieval-only (Recall@5 0.40). Fixed with 3000 tokens, ids before reply, a salvage parser and one retry.
@@ -45,4 +47,4 @@ Candidate-pool recall (are the expected items reachable at all?) rose from 0.68 
 Python 3.12, FastAPI + Pydantic (schema enforcement), `rank-bm25`, the `openai` client on the provided base URL (`claude-haiku-5.5`; `text-embedding-3-small` for A2 only), Docker (0.07 GB image). The validator reports READY.
 
 ## AI tools used
-Claude Code (agentic coding assistant) was used to profile the data, scaffold the modules, tests and evaluation harness, and draft this document. Design choices, experiments and results were reviewed and can be defended by me.
+Claude Code (agentic coding assistant) profiled the data, scaffolded modules, tests and the evaluation harness, and drafted this document; I reviewed and can defend every choice.
